@@ -48,7 +48,10 @@ func switch_lights() -> void:
 	
 	if is_green:
 		dispatch()
-
+	else:
+		var inside_wheelchairs = control_area.get_overlapping_bodies().filter(func(b): b is Wheelchair)
+		while len(inside_wheelchairs) > 0 and len(queue) < queue_size:
+			park(inside_wheelchairs.pop_front())
 
 func dispatch() -> void:
 	# filter freed instances

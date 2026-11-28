@@ -79,7 +79,10 @@ func _process(_delta: float) -> void:
 				%InfoLabel.text = "Active"
 			else:
 				%InfoLabel.text = "Out of service"
-			%StrikeLabel.text = "RAISE"
+			if selected.blocking:
+				%StrikeLabel.text = "RAISE"
+			else:
+				%StrikeLabel.text = "LOWER"
 		else:
 			assert(false)
 		if selected.can_strike():
