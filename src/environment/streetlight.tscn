@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://b6sp6uj8y6n4b"]
+
+[ext_resource type="PackedScene" uid="uid://db6d4d2mo5qrj" path="res://resources/blender/export/streetlight.glb" id="1_sutio"]
+
+[node name="Streetlight" type="Node3D" unique_id=1718718062]
+
+[node name="streetlight" parent="." unique_id=469606857 instance=ExtResource("1_sutio")]
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1524469746]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6716828, -0.9046757)
+light_color = Color(0.7544, 0.92, 0.92, 1)
+shadow_enabled = true
