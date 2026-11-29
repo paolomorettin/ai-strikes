@@ -65,11 +65,10 @@ func park(wheelchair: Wheelchair) -> void:
 	queue.append(wheelchair)
 	wheelchair.current_state = Wheelchair.State.OVERRIDE
 	
-	assert(traffic_direction != TrafficDirection.UNSET and traffic_direction != null)
-	if (
-		(wheelchair.facing.x > 0 and traffic_direction == TrafficDirection.LEFT) or 
-		(wheelchair.facing.x < 0 and traffic_direction == TrafficDirection.RIGHT)
-	):
+	if traffic_direction == TrafficDirection.UNSET:
+		traffic_direction = _wheelchair_traffic_direction(wheelchair)
+	
+	elif _wheelchair_traffic_direction(wheelchair) != traffic_direction:
 		wheelchair.turn_around()
 	
 	# compute parking position and duration
@@ -177,3 +176,11 @@ func _set_lights() -> void:
 			%TrafficLightMain.set_surface_override_material(2, red_light_material)
 		else:
 			%TrafficLightMain.set_surface_override_material(2, strike_light_material)
+
+func _wheelchair_traffic_direction(wc: Wheelchair) -> TrafficDirection:
+	if wc.facing.x > 0:
+		return TrafficDirection.RIGHT
+	elif wc.facing.x < 0:
+		return TrafficDirection.LEFT
+	else:
+		return TrafficDirection.UNSET

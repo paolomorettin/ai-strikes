@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Strokens"
-run/main_scene="uid://64ev4l28j6c1"
+run/main_scene="uid://jy350asr1kqv"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 

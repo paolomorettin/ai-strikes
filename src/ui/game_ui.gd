@@ -7,7 +7,7 @@ extends Control
 @onready var time_bar: CustomBar = %TimeBar
 @onready var mayhem_bar: CustomBar = %MayhemBar
 
-var strokens_symbol = " \u0336S\u0336T\u0336"
+
 
 var adjectives: Array[String] = ["Feeble", "Flaccid", "Inadequate", "Negligible", "Pathetic", "Petty", "Undeserving", "Useless", "Worthless"]
 
@@ -35,7 +35,7 @@ func _process(_delta: float) -> void:
 	#var seconds: int = int(game.game_timer.time_left) % 60
 	#timer_label.text = ("%02d" % minutes) + ":" + ("%02d" % seconds)
 	
-	%StrokensLabel.text = str(int(game.strokens)) + " " + strokens_symbol
+	%StrokensLabel.text = str(int(game.strokens)) + " " + Global.STROKEN_SYMBOL
 	
 	var selected = game.player.selected
 	if selected != null:
@@ -102,7 +102,7 @@ func _process(_delta: float) -> void:
 			
 		if "strike_duration" in selected:
 			%StrikeLabel.text += " (%d s)" % selected.strike_duration
-		%CostLabel.text = " %d "  % selected.strike_cost + strokens_symbol
+		%CostLabel.text = " %d "  % selected.strike_cost + Global.STROKEN_SYMBOL
 	else:
 		%NameLabel.text = ""
 		%InfoLabel.text = ""
