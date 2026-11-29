@@ -49,15 +49,11 @@ func switch_lights() -> void:
 	if is_green:
 		dispatch()
 	else:
-		var inside_wheelchairs = control_area.get_overlapping_bodies().filter(func(b): b is Wheelchair)
+		var inside_wheelchairs = control_area.get_overlapping_bodies().filter(func(b): return (b is Wheelchair))
 		while len(inside_wheelchairs) > 0 and len(queue) < queue_size:
 			park(inside_wheelchairs.pop_front())
 
 func dispatch() -> void:
-	
-	if auto_switch_time > 0:
-		print("dispatching")
-	
 	# filter freed instances
 	queue = queue.filter(func(x): return is_instance_valid(x))
 	
@@ -66,11 +62,15 @@ func dispatch() -> void:
 
 func park(wheelchair: Wheelchair) -> void:
 	
-	if auto_switch_time > 0:
-		print("parking")
-	
 	queue.append(wheelchair)
 	wheelchair.current_state = Wheelchair.State.OVERRIDE
+	
+	assert(traffic_direction != TrafficDirection.UNSET and traffic_direction != null)
+	if (
+		(wheelchair.facing.x > 0 and traffic_direction == TrafficDirection.LEFT) or 
+		(wheelchair.facing.x < 0 and traffic_direction == TrafficDirection.RIGHT)
+	):
+		wheelchair.turn_around()
 	
 	# compute parking position and duration
 	var offset: float = (len(queue) - 0.5) * PARKING_SPACE

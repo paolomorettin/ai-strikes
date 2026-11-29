@@ -69,6 +69,9 @@ var current_state: State:
 		current_state = state
 		_set_brake_lights(state)
 		%OverrideAura.emitting = current_state == State.OVERRIDE
+		
+		if state == State.OVERRIDE or state == State.MOVE:
+			halt_timer.stop()
 
 # normalized direction vectors updated during '_physics_process'
 var facing: Vector3
@@ -101,16 +104,19 @@ func strike() -> void:
 			
 		tween.tween_callback(func (): current_state = State.IDLE)
 
-func turn_around() -> void:
+func turn_around(who_did = null) -> void:
 	if current_state == State.STRIKE:
 		return
 
-	current_state = State.ROTATE
+	if current_state != State.OVERRIDE:
+		current_state = State.ROTATE
+		
 	var tween = get_tree().create_tween()
 	var rotated_quaternion: Quaternion = quaternion * Quaternion(Vector3.UP, TAU/2)
 	tween.tween_property(self, "quaternion", rotated_quaternion, turn_around_time)
-	tween.tween_callback(func(): 
-		current_state = State.IDLE
+	tween.tween_callback(func():
+		if current_state != State.OVERRIDE:
+			current_state = State.IDLE
 		if strike_buffered:
 			strike_buffered = false
 			strike()
@@ -156,7 +162,6 @@ func _physics_process(delta: float) -> void:
 			# if the closest obstacle (if any) is moving in the same direction at higher speed
 			if current_state != State.MOVE:
 				current_state = State.MOVE
-				halt_timer.stop()
 		else:
 			if current_state != State.BRAKE:
 				current_state = State.BRAKE

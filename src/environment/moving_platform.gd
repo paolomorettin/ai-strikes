@@ -17,16 +17,7 @@ static var strike_duration: float = 5.0 # s
 
 @onready var control_area: Area3D = %ControlArea
 
-var current_state: State:
-	set(value):
-		current_state = value
-		if value == State.MOVE:
-			if not stream_player.playing:
-				stream_player.play()
-			else:
-				stream_player.stream_paused = false
-		else:
-			stream_player.stream_paused = true
+var current_state: State
 
 var current_stop: int = 0
 var idle_timer: Timer
@@ -53,9 +44,17 @@ func depart():
 		current_traffic_light.turn_red()
 	
 	current_state = State.MOVE
+	
 	if not is_striking:
 		%Mesh.set_surface_override_material(3, no_light_material)
 	current_stop = (current_stop + 1) % len(stops)
+	
+	for wc in queue:
+		if (
+			(wc.facing.x > 0 and stops[current_stop].unload_direction == Direction.LEFT) or
+			(wc.facing.x < 0 and stops[current_stop].unload_direction == Direction.RIGHT)
+		):
+			wc.turn_around()
 
 func load_platform() -> void:
 	current_state = State.LOAD
@@ -163,6 +162,8 @@ func _ready() -> void:
 	
 	stream_player = AudioStreamPlayer3D.new()
 	add_child(stream_player)
+	stream_player.finished.connect(stream_player.play)
 	stream_player.stream = sound
+	stream_player.play()
 	
 	current_state = State.MOVE
