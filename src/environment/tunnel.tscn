@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://bkfrvh3cab6wr"]
+
+[ext_resource type="PackedScene" uid="uid://dyia786tagqsa" path="res://resources/blender/export/tunnel.glb" id="1_soqbd"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3msxb"]
+resource_local_to_scene = true
+size = Vector3(2, 0.5, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2ijik"]
+size = Vector3(2, 1.6801758, 2)
+
+[node name="Tunnel" type="StaticBody3D" unique_id=2103395743]
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1012134331]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+shape = SubResource("BoxShape3D_3msxb")
+
+[node name="tunnel" parent="." unique_id=595321031 instance=ExtResource("1_soqbd")]
+
+[node name="ProtectionArea" type="Area3D" parent="." unique_id=357184041]
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ProtectionArea" unique_id=476986159]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3463379, 0)
+shape = SubResource("BoxShape3D_2ijik")
+debug_color = Color(0.5166666, 0.42000002, 1, 1)

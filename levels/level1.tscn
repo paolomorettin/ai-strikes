@@ -15,6 +15,9 @@
 [ext_resource type="PackedScene" uid="uid://j0i5r7c1bb2i" path="res://src/environment/wall.tscn" id="9_yydhl"]
 [ext_resource type="PackedScene" uid="uid://bdq7cat25368g" path="res://src/environment/control_room.tscn" id="11_f7u7y"]
 [ext_resource type="PackedScene" uid="uid://cfb65ae8pqwvs" path="res://src/environment/boom_barrier.tscn" id="11_yydhl"]
+[ext_resource type="PackedScene" uid="uid://ut66f5nx264j" path="res://src/environment/ramp.tscn" id="12_tx362"]
+[ext_resource type="PackedScene" uid="uid://bkfrvh3cab6wr" path="res://src/environment/tunnel.tscn" id="15_a5s8o"]
+[ext_resource type="PackedScene" uid="uid://bln6tbvcdfe0y" path="res://src/environment/recharger.tscn" id="17_ls4ot"]
 
 [sub_resource type="Environment" id="Environment_2ijik"]
 background_mode = 1
@@ -131,8 +134,24 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, -3, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, -3, 0)
 is_green = false
 
+[node name="Platform11" parent="F0" unique_id=1429890818 instance=ExtResource("7_8hd6v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, -4, 0)
+
+[node name="Barrels" parent="F0/Platform11" unique_id=1368700429 instance=ExtResource("8_lf3p4")]
+
+[node name="Wall2" parent="F0/Platform11" unique_id=943949079 instance=ExtResource("9_yydhl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+
+[node name="Platform12" parent="F0" unique_id=1445025896 instance=ExtResource("7_8hd6v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, -5, 0)
+
+[node name="Barrels" parent="F0/Platform12" unique_id=459655492 instance=ExtResource("8_lf3p4")]
+
+[node name="Wall2" parent="F0/Platform12" unique_id=101095389 instance=ExtResource("9_yydhl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+
 [node name="F6" type="Node3D" parent="." unique_id=946529439]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -8, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -9, 0)
 
 [node name="Entrance5" parent="F6" unique_id=617829593 instance=ExtResource("6_bekh1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 0)
@@ -145,17 +164,21 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0, 0)
 [node name="Platform8" parent="F6" unique_id=1143944576 instance=ExtResource("7_8hd6v")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, 0)
 
+[node name="Streetlight4" parent="F6/Platform8" unique_id=625782828 instance=ExtResource("8_jq2cn")]
+
 [node name="Platform9" parent="F6" unique_id=821903303 instance=ExtResource("7_8hd6v")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0)
+
+[node name="Streetlight3" parent="F6/Platform9" unique_id=1638227878 instance=ExtResource("8_jq2cn")]
 
 [node name="Platform10" parent="F6" unique_id=1390317927 instance=ExtResource("7_8hd6v")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 0)
 
+[node name="Platform11" parent="F6" unique_id=1206311026 instance=ExtResource("7_8hd6v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 0)
+
 [node name="Plaza" parent="F6" unique_id=1059351844 instance=ExtResource("7_f7u7y")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 0)
-
-[node name="Barrels2" parent="F6" unique_id=138851073 instance=ExtResource("8_lf3p4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
 
 [node name="TrafficLight" parent="F6" unique_id=1101016737 instance=ExtResource("4_lf3p4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0, 0)
@@ -163,16 +186,11 @@ auto_switch_time = 3.0
 
 [node name="BoomBarrier" parent="F6" unique_id=2130728056 instance=ExtResource("11_yydhl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 0)
-blocking = false
 
 [node name="Platform5" parent="F6" unique_id=825540908 instance=ExtResource("9_omn1t")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0, 0)
 
-[node name="ControlRoom" parent="F6" unique_id=113908878 instance=ExtResource("11_f7u7y")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 0)
-
-[node name="Streetlight3" parent="F6" unique_id=1638227878 instance=ExtResource("8_jq2cn")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 0)
+[node name="Recharger" parent="F6/Platform5" unique_id=576403063 instance=ExtResource("17_ls4ot")]
 
 [node name="F1" type="Node3D" parent="." unique_id=529218580]
 
@@ -206,6 +224,29 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23, 0, 0)
 
 [node name="Platform7" parent="F1" unique_id=1281502349 instance=ExtResource("9_omn1t")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 0, 0)
+
+[node name="Platform8" parent="F1" unique_id=1329933073 instance=ExtResource("9_omn1t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31, -3, 0)
+
+[node name="Platform9" parent="F1" unique_id=830383262 instance=ExtResource("9_omn1t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31, -3, 0)
+
+[node name="Streetlight" parent="F1/Platform9" unique_id=463588373 instance=ExtResource("8_jq2cn")]
+
+[node name="Ramp" parent="F1" unique_id=1362030325 instance=ExtResource("12_tx362")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 27, -2, 0)
+
+[node name="Ramp2" parent="F1" unique_id=1897743705 instance=ExtResource("12_tx362")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, -5, 0)
+
+[node name="Ramp3" parent="F1" unique_id=811910476 instance=ExtResource("12_tx362")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, -7, 0)
+
+[node name="Ramp4" parent="F1" unique_id=53937679 instance=ExtResource("12_tx362")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, -9, 0)
+
+[node name="Wall" parent="F1" unique_id=795417254 instance=ExtResource("9_yydhl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, -3, 0)
 
 [node name="F2" type="Node3D" parent="." unique_id=567525878]
 
@@ -255,6 +296,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 8, 0)
 [node name="Platform4" parent="F4" unique_id=1158670579 instance=ExtResource("7_8hd6v")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 9, 0)
 
+[node name="Recharger" parent="F4/Platform4" unique_id=1552944830 instance=ExtResource("17_ls4ot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0)
+
 [node name="Wall" parent="F4" unique_id=1151888355 instance=ExtResource("9_yydhl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 9, 0)
 
@@ -288,21 +332,95 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 9, 0)
 [node name="Streetlight" parent="F4" unique_id=1594317865 instance=ExtResource("8_jq2cn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 8, 0)
 
-[node name="F5" type="Node3D" parent="." unique_id=1857728866]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, 0, 0)
+[node name="ControlFloor" type="Node3D" parent="." unique_id=1857728866]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -14, 0)
 
-[node name="Platform9" parent="F5" unique_id=1429890818 instance=ExtResource("7_8hd6v")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39, -4, 0)
+[node name="Tunnels" type="Node3D" parent="ControlFloor" unique_id=1094660498]
 
-[node name="Barrels" parent="F5/Platform9" unique_id=1368700429 instance=ExtResource("8_lf3p4")]
+[node name="Tunnel" parent="ControlFloor/Tunnels" unique_id=1763777945 instance=ExtResource("15_a5s8o")]
 
-[node name="Wall2" parent="F5/Platform9" unique_id=943949079 instance=ExtResource("9_yydhl")]
+[node name="Tunnel2" parent="ControlFloor/Tunnels" unique_id=694550841 instance=ExtResource("15_a5s8o")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
 
-[node name="Platform10" parent="F5" unique_id=1445025896 instance=ExtResource("7_8hd6v")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43, -5, 0)
+[node name="Tunnel3" parent="ControlFloor/Tunnels" unique_id=441147773 instance=ExtResource("15_a5s8o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0)
 
-[node name="Barrels" parent="F5/Platform10" unique_id=459655492 instance=ExtResource("8_lf3p4")]
+[node name="Tunnel4" parent="ControlFloor/Tunnels" unique_id=1112883161 instance=ExtResource("15_a5s8o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 0)
 
-[node name="Wall2" parent="F5/Platform10" unique_id=101095389 instance=ExtResource("9_yydhl")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+[node name="Tunnel5" parent="ControlFloor/Tunnels" unique_id=1506043006 instance=ExtResource("15_a5s8o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 0)
+
+[node name="Tunnel6" parent="ControlFloor/Tunnels" unique_id=561013220 instance=ExtResource("15_a5s8o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 0)
+
+[node name="Tunnel7" parent="ControlFloor/Tunnels" unique_id=2086136045 instance=ExtResource("15_a5s8o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 0)
+
+[node name="Tunnel8" parent="ControlFloor/Tunnels" unique_id=845367287 instance=ExtResource("15_a5s8o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0, 0)
+
+[node name="Tunnel9" parent="ControlFloor/Tunnels" unique_id=1755048253 instance=ExtResource("15_a5s8o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0, 0)
+
+[node name="Tunnel10" parent="ControlFloor/Tunnels" unique_id=163692520 instance=ExtResource("15_a5s8o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, 0)
+
+[node name="Tunnel11" parent="ControlFloor/Tunnels" unique_id=1138448116 instance=ExtResource("15_a5s8o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, 0)
+
+[node name="Tunnel12" parent="ControlFloor/Tunnels" unique_id=2038057968 instance=ExtResource("15_a5s8o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 0)
+
+[node name="Tunnel13" parent="ControlFloor/Tunnels" unique_id=442660886 instance=ExtResource("15_a5s8o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 0)
+
+[node name="Tunnel14" parent="ControlFloor/Tunnels" unique_id=1442270278 instance=ExtResource("15_a5s8o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 0)
+
+[node name="ControlRoom" parent="ControlFloor" unique_id=113908878 instance=ExtResource("11_f7u7y")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, 0)
+
+[node name="Platform1" parent="ControlFloor" unique_id=1801972187 instance=ExtResource("9_omn1t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, 0)
+
+[node name="Platform2" parent="ControlFloor" unique_id=1056545970 instance=ExtResource("9_omn1t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0)
+
+[node name="Platform4" parent="ControlFloor" unique_id=1007469764 instance=ExtResource("9_omn1t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 0, 0)
+
+[node name="Platform3" parent="ControlFloor" unique_id=1622243071 instance=ExtResource("9_omn1t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0, 0)
+
+[node name="Platform6" parent="ControlFloor" unique_id=559502799 instance=ExtResource("9_omn1t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, 0)
+
+[node name="Platform5" parent="ControlFloor" unique_id=631194380 instance=ExtResource("9_omn1t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0, 0)
+
+[node name="Streetlight" parent="ControlFloor" unique_id=176004667 instance=ExtResource("8_jq2cn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, 0)
+
+[node name="Streetlight2" parent="ControlFloor" unique_id=1286076425 instance=ExtResource("8_jq2cn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, 0)
+
+[node name="Streetlight3" parent="ControlFloor" unique_id=989272189 instance=ExtResource("8_jq2cn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0, 0)
+
+[node name="Streetlight4" parent="ControlFloor" unique_id=1175123190 instance=ExtResource("8_jq2cn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 0, 0)
+
+[node name="Entrance" parent="ControlFloor" unique_id=75648357 instance=ExtResource("6_bekh1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, 0)
+direction = 0
+spawn_time = 5.0
+
+[node name="Exit" parent="ControlFloor" unique_id=398115415 instance=ExtResource("7_8bcou")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0, 0)
+
+[node name="Wall" parent="ControlFloor" unique_id=969739089 instance=ExtResource("9_yydhl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27, 0, 0)
+
+[node name="Recharger" parent="ControlFloor" unique_id=285170744 instance=ExtResource("17_ls4ot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0)

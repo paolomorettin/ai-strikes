@@ -54,6 +54,10 @@ func switch_lights() -> void:
 			park(inside_wheelchairs.pop_front())
 
 func dispatch() -> void:
+	
+	if auto_switch_time > 0:
+		print("dispatching")
+	
 	# filter freed instances
 	queue = queue.filter(func(x): return is_instance_valid(x))
 	
@@ -61,6 +65,10 @@ func dispatch() -> void:
 		wc.current_state = Wheelchair.State.IDLE
 
 func park(wheelchair: Wheelchair) -> void:
+	
+	if auto_switch_time > 0:
+		print("parking")
+	
 	queue.append(wheelchair)
 	wheelchair.current_state = Wheelchair.State.OVERRIDE
 	
@@ -76,7 +84,7 @@ func park(wheelchair: Wheelchair) -> void:
 	var parking_duration: float = 2 * abs(target_x - wheelchair.global_position.x) / wheelchair.max_speed
 		
 	var tween: Tween = get_tree().create_tween()
-	tween.tween_property(wheelchair, "position:x", target_x, parking_duration)
+	tween.tween_property(wheelchair, "global_position:x", target_x, parking_duration)
 
 func can_strike() -> bool:
 	return strike_timer.is_stopped()

@@ -83,8 +83,16 @@ func _process(_delta: float) -> void:
 				%StrikeLabel.text = "RAISE"
 			else:
 				%StrikeLabel.text = "LOWER"
+		elif selected is Recharger:
+			%NameLabel.text = "Charge Station"
+			if selected.strike_timer.is_stopped():
+				%InfoLabel.text = "Active"
+			else:
+				%InfoLabel.text = "Out of service"
+			%StrikeLabel.text = "DEACTIVATE"
 		else:
 			assert(false)
+		
 		if selected.can_strike():
 			%StrikeLabel.add_theme_color_override("font_color", Color.WHITE)
 			%CostLabel.add_theme_color_override("font_color", Color(0.949, 0.0, 1.0))
