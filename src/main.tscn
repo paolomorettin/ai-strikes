@@ -8,3 +8,12 @@ script = ExtResource("1_eewff")
 
 [node name="Intro" parent="." unique_id=300524685 instance=ExtResource("2_gh0ne")]
 unique_name_in_owner = true
+
+[node name="BlackRect" type="ColorRect" parent="." unique_id=1833068576]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)

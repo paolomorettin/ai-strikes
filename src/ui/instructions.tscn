@@ -1,0 +1,126 @@
+[gd_scene format=3 uid="uid://xttu8t5kao8t"]
+
+[ext_resource type="Texture2D" uid="uid://cajkm0cip3uk4" path="res://textures/arrow.png" id="1_3vrca"]
+[ext_resource type="Script" uid="uid://4260j6wct070" path="res://src/ui/instructions.gd" id="1_dtm5q"]
+
+[node name="Instructions" type="Control" unique_id=1919090938]
+top_level = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_dtm5q")
+
+[node name="Instruction1" type="Control" parent="." unique_id=142397359]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Instruction1" unique_id=1333310851]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 9
+theme_override_font_sizes/font_size = 32
+text = "[WASD/ARROW KEYS] - Move
+[Mouse Wheel] - Zoom in/out
+[Left Click] - Interact
+
+[ESC] - Menu"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Instruction2" type="Control" parent="." unique_id=479282854]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Instruction2" unique_id=1420943208]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 9
+theme_override_font_sizes/font_size = 32
+text = "Fill the MAYHEM gauge before the time's up."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="Instruction2" unique_id=1092704019]
+position = Vector2(266, 206.00002)
+rotation = 3.8397243
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("1_3vrca")
+
+[node name="Instruction3" type="Control" parent="." unique_id=455264163]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Instruction3" unique_id=1803826281]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 9
+theme_override_font_sizes/font_size = 32
+text = "Use your Strike Tokens (STROKENS) to awaken the masses.
+
+STROKENS regenerate. Additional ones can be earned in-game."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="Instruction3" unique_id=1532099034]
+position = Vector2(927.99994, 181.00002)
+rotation = 5.4105206
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("1_3vrca")
+
+[node name="Instruction4" type="Control" parent="." unique_id=362918648]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Instruction4" unique_id=1768402838]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 9
+theme_override_font_sizes/font_size = 32
+text = "Information on interactables and STRIKE options are displayed below."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="Instruction4" unique_id=398501216]
+position = Vector2(884, 476)
+rotation = 0.6981317
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("1_3vrca")

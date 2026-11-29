@@ -99,7 +99,7 @@ func _raycast() -> void:
 		selected = collider
 
 func _ready() -> void:
-	global_position = Vector3(0, 0, 10)
+	global_position = Vector3(0, 0, zoom_levels[current_zoom])
 	next_camera_position = global_position
 	
 	stream_player = AudioStreamPlayer.new()

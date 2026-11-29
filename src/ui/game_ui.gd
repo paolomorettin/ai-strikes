@@ -111,3 +111,10 @@ func _process(_delta: float) -> void:
 
 		#%ObjectInfo.modulate.a = 0.0
 	
+func _ready() -> void:
+	%StrokensLabel.text = "- " + Global.STROKEN_SYMBOL
+	%NameLabel.text = "Interactable"
+	%InfoLabel.text = "Info"
+	%StrikeLabel.text = "STRIKE ACTION"
+	%CostLabel.text = "Cost  " +  Global.STROKEN_SYMBOL
+	
