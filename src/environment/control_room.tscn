@@ -1,5 +1,8 @@
 [gd_scene format=4 uid="uid://bdq7cat25368g"]
 
+[ext_resource type="Script" uid="uid://cj2r8cmppinec" path="res://src/environment/control_room.gd" id="1_qqi2l"]
+[ext_resource type="PackedScene" uid="uid://dle1nbiwi7wgt" path="res://particles/smoke.tscn" id="2_rj07o"]
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wl25e"]
 resource_name = "GreyMetal"
 cull_mode = 2
@@ -209,14 +212,19 @@ emission_energy_multiplier = 5.0
 material = SubResource("StandardMaterial3D_np3kr")
 size = Vector2(0.1, 0.1)
 
-[node name="ControlRoom" type="StaticBody3D" unique_id=113908878]
-collision_layer = 3
-collision_mask = 0
+[sub_resource type="BoxShape3D" id="BoxShape3D_2ijik"]
 
-[node name="Computer" type="MeshInstance3D" parent="." unique_id=919686209]
+[node name="ControlRoom" type="StaticBody3D" unique_id=113908878]
+collision_layer = 7
+collision_mask = 0
+script = ExtResource("1_qqi2l")
+
+[node name="Computer1" type="MeshInstance3D" parent="." unique_id=919686209]
+unique_name_in_owner = true
 mesh = SubResource("ArrayMesh_u8g4l")
 
 [node name="Computer2" type="MeshInstance3D" parent="." unique_id=797010769]
+unique_name_in_owner = true
 mesh = SubResource("ArrayMesh_danos")
 
 [node name="ControlRoom" type="MeshInstance3D" parent="." unique_id=1177612735]
@@ -232,23 +240,40 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1, 0)
 shape = SubResource("BoxShape3D_qqi2l")
 debug_color = Color(0.7, 0, 0.011666489, 1)
 
-[node name="CPUParticles3D" type="CPUParticles3D" parent="." unique_id=592235993]
+[node name="Screen1" type="CPUParticles3D" parent="." unique_id=592235993]
+unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 2)
 mesh = SubResource("QuadMesh_k6kcw")
 emission_shape = 3
 emission_box_extents = Vector3(1.7, 0.7, 0.1)
 gravity = Vector3(0, 0, 0)
 
-[node name="CPUParticles3D2" type="CPUParticles3D" parent="." unique_id=1239162541]
+[node name="Screen2" type="CPUParticles3D" parent="." unique_id=1239162541]
+unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -2)
 mesh = SubResource("QuadMesh_k6kcw")
 emission_shape = 3
 emission_box_extents = Vector3(1.7, 0.7, 0.1)
 gravity = Vector3(0, 0, 0)
 
-[node name="CPUParticles3D3" type="CPUParticles3D" parent="." unique_id=1775160164]
+[node name="Screen3" type="CPUParticles3D" parent="." unique_id=1775160164]
+unique_name_in_owner = true
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2, 1, 0)
 mesh = SubResource("QuadMesh_k6kcw")
 emission_shape = 3
 emission_box_extents = Vector3(1.7, 0.7, 0.1)
 gravity = Vector3(0, 0, 0)
+
+[node name="Hitbody" type="StaticBody3D" parent="." unique_id=345888352]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hitbody" unique_id=844137142]
+shape = SubResource("BoxShape3D_2ijik")
+debug_color = Color(0.99, 0, 0.31349993, 1)
+
+[node name="SmokeParticle1" parent="." unique_id=398303584 instance=ExtResource("2_rj07o")]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2735882, 0.3529693, 0)
+
+[node name="SmokeParticle2" parent="." unique_id=613722933 instance=ExtResource("2_rj07o")]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.072660446, 0.5158489, -1.2746346)

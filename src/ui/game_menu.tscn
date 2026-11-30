@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://fep4dhr7cdnk"]
+
+[ext_resource type="Script" uid="uid://c17l8xs1i81if" path="res://src/ui/game_menu.gd" id="1_wmd8c"]
+
+[node name="GameMenu" type="ColorRect" unique_id=12218981]
+top_level = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.39215687)
+script = ExtResource("1_wmd8c")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=895965677]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.5
+offset_top = -67.0
+offset_right = 50.5
+offset_bottom = 67.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ResumeButton" type="Button" parent="VBoxContainer" unique_id=1219493457]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_hover_color = Color(0.9490196, 0, 1, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 24
+text = "Resume"
+flat = true
+
+[node name="RestartButton" type="Button" parent="VBoxContainer" unique_id=767903610]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_hover_color = Color(0.9490196, 0, 1, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 24
+text = "Restart"
+flat = true
+
+[node name="QuitButton" type="Button" parent="VBoxContainer" unique_id=122357904]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_hover_color = Color(0.9490196, 0, 1, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 24
+text = "Quit"
+flat = true

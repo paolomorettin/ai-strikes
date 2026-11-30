@@ -7,6 +7,10 @@ var explosion_point: Vector3
 var explosion_radius: float # m
 var explosion_speed: float # m/s
 
+func propagate_explosion(body: Node3D) -> void:
+	if body != self and body.has_method("explode"):
+		body.explode()
+
 func _init(exp_point: Vector3, exp_radius: float, exp_speed: float) -> void:
 	explosion_point = exp_point
 	explosion_radius = exp_radius
@@ -38,11 +42,7 @@ func _ready():
 	blast_collision.shape = blast_shape
 	blast_area.collision_layer = 0
 	blast_area.collision_mask = 4
-	blast_area.body_entered.connect(
-		func (body):
-			if body is Wheelchair and body != self:
-				(body as Wheelchair).die()
-	)
+	blast_area.body_entered.connect(propagate_explosion)
 	blast_shape.radius = 0.1
 	
 	# BOOM!

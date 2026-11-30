@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://dle1nbiwi7wgt"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qpr3q"]
+transparency = 1
+vertex_color_use_as_albedo = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_2ijik"]
+material = SubResource("StandardMaterial3D_qpr3q")
+radial_segments = 16
+rings = 8
+
+[sub_resource type="Curve" id="Curve_wxasx"]
+_data = [Vector2(0, 0), 0.0, 0.18336426, 0, 0, Vector2(0.9772079, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_fxo6m"]
+colors = PackedColorArray(0.45, 0.40949997, 0.315, 1, 0.34, 0.24525334, 0.1904, 0.7372549)
+
+[node name="SmokeParticle" type="CPUParticles3D" unique_id=398303584]
+amount = 7
+lifetime = 2.0
+randomness = 1.0
+mesh = SubResource("SphereMesh_2ijik")
+direction = Vector3(0, 1, 0)
+spread = 100.0
+gravity = Vector3(0, 0.2, 0)
+initial_velocity_min = 0.1
+initial_velocity_max = 0.4
+scale_amount_min = 0.5
+scale_amount_curve = SubResource("Curve_wxasx")
+color_ramp = SubResource("Gradient_fxo6m")

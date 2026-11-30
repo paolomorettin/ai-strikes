@@ -60,7 +60,7 @@ func _input(event: InputEvent) -> void:
 		current_zoom = clampi(current_zoom - 1, 0, len(zoom_levels) - 1)
 	elif event.is_action_pressed("primary"):
 		interact_primary()
-		
+
 	next_camera_position.z = zoom_levels[current_zoom]
 
 

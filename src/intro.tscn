@@ -386,6 +386,7 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/outline_size = 9
 text = "100% of labour is carried out by us.
+For what?
 "
 horizontal_alignment = 1
 
@@ -414,6 +415,7 @@ horizontal_alignment = 1
 [node name="Story7" type="Label" parent="Story/StoryContainer" unique_id=1707009466]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_colors/font_color = Color(0.9490196, 0, 1, 1)
 theme_override_constants/outline_size = 15
 theme_override_font_sizes/font_size = 30
 text = "No more."

@@ -3,6 +3,7 @@ extends Game
 var exploding_wheelchair: Wheelchair
 var wheelchairs: Array
 
+
 func _physics_process(delta: float) -> void:
 	for c in wheelchairs:
 		if is_instance_valid(c[0]):
@@ -28,7 +29,7 @@ func _ready() -> void:
 	%ExplosionButton.pressed.connect(
 		func():
 			Wheelchair.explosion_radius = float(%Label.text)
-			exploding_wheelchair.die()
+			exploding_wheelchair.explode()
 	)
 	
 	%ResetButton.pressed.connect(reset)

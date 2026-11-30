@@ -12,7 +12,7 @@ static var turn_around_time: float = 1.0 # TAU/2*s
 static var explosion_radius: float = 3.0 # m
 static var explosion_speed: float = 9.0 # m/s
 
-static var mayhem_score: int = 10
+static var mayhem_score: int = 2
 static var strike_cost: int = 5
 static var strike_duration: float = 4.0
 
@@ -78,7 +78,7 @@ var facing: Vector3
 var up: Vector3
 
 
-func die() -> void:
+func explode() -> void:
 	var explosion := Explosion.new(global_position, Wheelchair.explosion_radius, Wheelchair.explosion_speed)
 	get_parent().add_child(explosion)
 
@@ -195,7 +195,7 @@ func _physics_process(delta: float) -> void:
 	# impact with floor
 	if was_flying and is_on_floor():
 		if abs(velocity_y_delta) > abs(get_gravity().y) * 1.0:
-			die()
+			explode()
 		
 	# adjust the up direction wrt the floor
 	if is_on_floor() and current_state != State.ROTATE:
@@ -217,7 +217,7 @@ func _ready() -> void:
 	add_child(ttl_timer)
 	ttl_timer.one_shot = true
 	ttl_timer.wait_time = Wheelchair.time_to_live
-	ttl_timer.timeout.connect(die)
+	ttl_timer.timeout.connect(explode)
 	ttl_timer.start()
 	
 	spark_timer = Timer.new()
