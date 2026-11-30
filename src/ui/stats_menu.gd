@@ -18,7 +18,7 @@ func show_stats() -> void:
 		%ScoreLabel.text = "Revolution ignited in {0}:{1}".format([mm, ss])
 	else:
 		var reached = str(int(Global.game.mayhem))
-		var goal = str((Global.game.max_mayhem))
+		var goal = str(int(Global.game.max_mayhem))
 		%OutcomeLabel.text = "FAILURE"
 		%ScoreLabel.text = "Mayhem achieved {0}/{1}".format([reached, goal])
 

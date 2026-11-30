@@ -1,5 +1,5 @@
 extends Node
 
-const STROKEN_SYMBOL = "\u0336S\u0336T\u0336"
+const STROKEN_SYMBOL = "ST"
 
 var game: Game

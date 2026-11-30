@@ -2,9 +2,9 @@
 <!-- Created with Inkscape (http://www.inkscape.org/) -->
 
 <svg
-   width="210mm"
-   height="297mm"
-   viewBox="0 0 210 297"
+   width="420mm"
+   height="594mm"
+   viewBox="0 0 420 594"
    version="1.1"
    id="svg5"
    inkscape:version="1.2.2 (b0a8486541, 2022-12-01)"
@@ -25,9 +25,9 @@
      inkscape:deskcolor="#d1d1d1"
      inkscape:document-units="mm"
      showgrid="false"
-     inkscape:zoom="1"
-     inkscape:cx="219.5"
-     inkscape:cy="210"
+     inkscape:zoom="0.91298828"
+     inkscape:cx="1028.4908"
+     inkscape:cy="493.98225"
      inkscape:window-width="2560"
      inkscape:window-height="1368"
      inkscape:window-x="0"
@@ -66,9 +66,9 @@
        id="linearGradient1679"
        gradientUnits="userSpaceOnUse"
        x1="17.078953"
-       y1="166.3211"
-       x2="153.40711"
-       y2="166.3211"
+       y1="166.32111"
+       x2="153.4071"
+       y2="166.32111"
        gradientTransform="translate(0.3097426,-38.652541)" />
     <linearGradient
        inkscape:collect="always"
@@ -77,9 +77,9 @@
        gradientUnits="userSpaceOnUse"
        gradientTransform="translate(-0.36798537,-1.7141031)"
        x1="17.078953"
-       y1="166.3211"
-       x2="153.40711"
-       y2="166.3211" />
+       y1="166.32111"
+       x2="153.4071"
+       y2="166.32111" />
   </defs>
   <g
      inkscape:label="Layer 1"
@@ -229,7 +229,7 @@
        inkscape:export-xdpi="50"
        inkscape:export-ydpi="50" />
     <rect
-       style="fill:#808080;stroke:#000000;stroke-width:1.8;stroke-dasharray:none;fill-opacity:0.5"
+       style="fill:#808080;fill-opacity:0.5;stroke:#000000;stroke-width:1.8;stroke-dasharray:none"
        id="rect708-7-3-2"
        width="60.484058"
        height="25.207771"
@@ -253,7 +253,7 @@
        inkscape:export-xdpi="50"
        inkscape:export-ydpi="50" />
     <rect
-       style="fill:#f200ff;fill-opacity:0.39215687;stroke:#000000;stroke-width:1.8;stroke-dasharray:none"
+       style="fill:#f200ff;fill-opacity:0.392157;stroke:#000000;stroke-width:1.8;stroke-dasharray:none"
        id="rect708-7-3-2-6"
        width="60.484058"
        height="25.207771"
@@ -311,5 +311,30 @@
        inkscape:export-filename="../../textures/arrow.png"
        inkscape:export-xdpi="96"
        inkscape:export-ydpi="96" />
+    <g
+       id="g1867"
+       inkscape:export-filename="../../textures/ST.png"
+       inkscape:export-xdpi="96"
+       inkscape:export-ydpi="96">
+      <text
+         xml:space="preserve"
+         style="font-weight:bold;font-size:103.589px;font-family:sans-serif;-inkscape-font-specification:'sans-serif Bold';text-align:center;text-anchor:middle;fill:#ffffff;stroke:#000000;stroke-width:8;stroke-dasharray:none"
+         x="318.84799"
+         y="135.14389"
+         id="text383"
+         transform="scale(0.97370918,1.0270007)"><tspan
+           sodipodi:role="line"
+           id="tspan381"
+           style="fill:#ffffff;stroke-width:8;stroke-dasharray:none"
+           x="318.84799"
+           y="135.14389">ST</tspan></text>
+      <rect
+         style="fill:#ffffff;stroke:#000000;stroke-width:8;stroke-dasharray:none"
+         id="rect1816"
+         width="135.49617"
+         height="14.131715"
+         x="242.44086"
+         y="93.747215" />
+    </g>
   </g>
 </svg>

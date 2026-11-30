@@ -118,8 +118,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, -3, 0)
 [node name="Platform5" parent="F0" unique_id=1308614239 instance=ExtResource("9_omn1t")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, -3, 0)
 
-[node name="Wall" parent="F0" unique_id=231295097 instance=ExtResource("9_yydhl")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, -3, 0)
+[node name="Wall" parent="F0/Platform5" unique_id=231295097 instance=ExtResource("9_yydhl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 0)
+
+[node name="Platform5" parent="F0/Platform5" unique_id=981636392 instance=ExtResource("9_omn1t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
 
 [node name="BoomBarrier" parent="F0" unique_id=1638429252 instance=ExtResource("11_yydhl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, -3, 0)

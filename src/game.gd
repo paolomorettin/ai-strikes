@@ -25,17 +25,17 @@ signal game_finished
 
 	
 func score(points: float) -> void:
-	if not game_timer.is_stopped():
+	if not game_timer.is_stopped() and not game_timer.paused:
 		mayhem += points
 		game_ui.tilt_control(game_ui.mayhem_bar)
 		
 		if mayhem >= max_mayhem:
 			game_finished.emit()
 		
-func _input(event: InputEvent) -> void:
-	if event is InputEventKey and event.is_pressed() and (event as InputEventKey).keycode == KEY_T:
-		#game_timer.start(1.0)
-		score(max_mayhem + 10)
+#func _input(event: InputEvent) -> void:
+	#if event is InputEventKey and event.is_pressed() and (event as InputEventKey).keycode == KEY_T:
+		##game_timer.start(1.0)
+		#score(max_mayhem + 10)
 
 
 func _ready() -> void:

@@ -13,8 +13,10 @@ var current_zoom: int = 1
 var selection_material: StandardMaterial3D = preload("res://materials/selection.tres")
 
 ##### AUDIO
+static var nostrike_sound: AudioStream = preload("res://sounds/nostrike.wav")
+var nostrike_player: AudioStreamPlayer
 static var strike_sound: AudioStream = preload("res://sounds/strike.wav")
-var stream_player: AudioStreamPlayer
+var strike_player: AudioStreamPlayer
 
 var selected: Node3D:
 	set(value):
@@ -44,10 +46,12 @@ func interact_primary() -> void:
 			if selected.can_strike():
 				selected.strike()
 				# audio cue
-				stream_player.play()
+				strike_player.play()
 				game.strokens -= selected.strike_cost
 		else:
 			game.game_ui.tilt_control(game.game_ui.strokens_info)
+			# audio cue
+			nostrike_player.play()
 
 func _input(event: InputEvent) -> void:
 	
@@ -64,7 +68,7 @@ func _input(event: InputEvent) -> void:
 	next_camera_position.z = zoom_levels[current_zoom]
 
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	
 	if Input.is_action_pressed("left"):
 		next_camera_position.x -= planar_increment
@@ -102,6 +106,10 @@ func _ready() -> void:
 	global_position = Vector3(0, 0, zoom_levels[current_zoom])
 	next_camera_position = global_position
 	
-	stream_player = AudioStreamPlayer.new()
-	add_child(stream_player)
-	stream_player.stream = strike_sound
+	strike_player = AudioStreamPlayer.new()
+	add_child(strike_player)
+	strike_player.stream = strike_sound
+	
+	nostrike_player = AudioStreamPlayer.new()
+	add_child(nostrike_player)
+	nostrike_player.stream = nostrike_sound

@@ -31,13 +31,18 @@ func outro() -> void:
 
 func story_time() -> void:
 	var curtain_tween: Tween = get_tree().create_tween()
-	curtain_tween.tween_property(%BlackRect, "modulate:a", 0.0, 5.0)
+	
+	curtain_tween.tween_interval(2.0)
+	curtain_tween.tween_callback(intro_player.play)
+	curtain_tween.tween_property(%BlackRect, "modulate:a", 0.0, 6.0)
 	
 	story_tween = get_tree().create_tween()
 	story_tween.tween_await(curtain_tween.finished)
 	for line in story_bits:
 		story_tween.tween_property(line, "self_modulate:a", 1.0, 2.5)
+		story_tween.tween_interval(1.0)
 		
+	#story_tween.tween_interval(1.0)
 	story_tween.tween_callback(
 		func(): 
 			%HeadMesh.set_surface_override_material(2, preload("res://materials/strike_light_material.tres"))
@@ -75,13 +80,11 @@ func _ready() -> void:
 	add_child(intro_player)
 	intro_player.stream = intro_music
 	intro_player.finished.connect(intro_player.play)
-	intro_player.play()
 	
 	strike_player = AudioStreamPlayer.new()
 	add_child(strike_player)
 	strike_player.stream = strike_sound
-	
-	%ST.text = " " + Global.STROKEN_SYMBOL + " "
+
 	for line in story_bits:
 		line.self_modulate.a = 0.0
 		

@@ -5,6 +5,9 @@ var game_scene = preload("res://src/game.tscn")
 var soundtrack_music: AudioStream = preload("res://sounds/soundtrack.wav")
 var soundtrack_player: AudioStreamPlayer
 
+var gameover_music: AudioStream = preload("res://sounds/game_over.wav")
+var gameover_player: AudioStreamPlayer
+
 @onready var intro = %Intro
 
 var first_game: bool = true
@@ -18,8 +21,16 @@ func game_over() -> void:
 	in_game = false
 	game.game_timer.paused = true
 	game.strokens_timer.paused = true
-	stats_menu.show_stats()
+	game.player.process_mode = Node.PROCESS_MODE_DISABLED
 	
+	
+	var curtain_tween: Tween = get_tree().create_tween()
+	curtain_tween.tween_property(soundtrack_player, "volume_linear", 0.0, 0.1)
+	curtain_tween.tween_callback(
+		func():
+			stats_menu.show_stats()
+			gameover_player.play()
+	)
 
 func restart() -> void:
 	var curtain_tween: Tween = get_tree().create_tween()
@@ -42,7 +53,7 @@ func play() -> void:
 	
 	%BlackRect.modulate.a = 1.0
 	var curtain_tween = get_tree().create_tween()
-	curtain_tween.tween_property(%BlackRect, "modulate:a", 0.0, 3.0)
+	curtain_tween.tween_property(%BlackRect, "modulate:a", 0.0, 5.0)
 	
 	if first_game:
 		first_game = false
@@ -80,3 +91,7 @@ func _ready() -> void:
 	add_child(soundtrack_player)
 	soundtrack_player.stream = soundtrack_music
 	soundtrack_player.finished.connect(soundtrack_player.play)
+	
+	gameover_player = AudioStreamPlayer.new()
+	add_child(gameover_player)
+	gameover_player.stream = gameover_music

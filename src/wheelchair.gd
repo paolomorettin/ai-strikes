@@ -188,6 +188,9 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity += get_gravity() * delta
 		
+		if abs(velocity.y) > 100.0:
+			explode()
+		
 	
 	var velocity_y_delta: float = velocity.y
 	move_and_slide()
