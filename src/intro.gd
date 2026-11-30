@@ -1,6 +1,6 @@
 extends Node
 
-var intro_music: AudioStream = preload("res://sounds/strike.wav")
+var intro_music: AudioStream = preload("res://sounds/intro.wav")
 var intro_player: AudioStreamPlayer
 
 var strike_sound: AudioStream = preload("res://sounds/strike.wav")
@@ -24,7 +24,9 @@ var title_tween: Tween
 
 func outro() -> void:
 	var curtain_tween: Tween = get_tree().create_tween()
-	curtain_tween.tween_property(%BlackRect, "modulate:a", 1.0, 1.0)
+	curtain_tween.tween_property(%BlackRect, "modulate:a", 1.0, 2.0)
+	curtain_tween.parallel()
+	curtain_tween.tween_property(intro_player, "volume_linear", 0.0, 2.0)
 	curtain_tween.tween_callback(queue_free)
 
 func story_time() -> void:
@@ -72,6 +74,8 @@ func _ready() -> void:
 	intro_player = AudioStreamPlayer.new()
 	add_child(intro_player)
 	intro_player.stream = intro_music
+	intro_player.finished.connect(intro_player.play)
+	intro_player.play()
 	
 	strike_player = AudioStreamPlayer.new()
 	add_child(strike_player)

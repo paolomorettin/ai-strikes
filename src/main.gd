@@ -2,12 +2,21 @@ extends Node
 
 var game_scene = preload("res://src/game.tscn")
 
+var soundtrack_music: AudioStream = preload("res://sounds/soundtrack.wav")
+var soundtrack_player: AudioStreamPlayer
+
 @onready var intro = %Intro
 
 var game: Game
 var first_game: bool = true
 
 func play() -> void:
+	
+	soundtrack_player = AudioStreamPlayer.new()
+	add_child(soundtrack_player)
+	soundtrack_player.stream = soundtrack_music
+	soundtrack_player.finished.connect(soundtrack_player.play)
+	soundtrack_player.play()
 	
 	game = game_scene.instantiate()
 	add_child(game)
