@@ -1,8 +1,8 @@
 class_name Exit
 extends Node3D
 
-static var strike_cost: int = 15
-static var strike_duration: float = 15.0 # s
+static var strike_cost: int = 20
+static var strike_duration: float = 20.0 # s
 
 @onready var control_area: Area3D = %ControlArea
 

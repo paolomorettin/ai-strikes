@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://dl0bcmec0l1wm"]
+
+[ext_resource type="Script" uid="uid://c5n68hame5vjo" path="res://src/ui/hold_bar.gd" id="1_4fsp5"]
+[ext_resource type="Texture2D" uid="uid://sel2fv7qqbl0" path="res://textures/radial-bar.png" id="1_rqtxq"]
+
+[node name="HoldBar" type="TextureProgressBar" unique_id=97141683]
+offset_right = 40.0
+offset_bottom = 40.0
+fill_mode = 4
+texture_progress = ExtResource("1_rqtxq")
+script = ExtResource("1_4fsp5")

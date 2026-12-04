@@ -1,7 +1,7 @@
 class_name Recharger
 extends Node3D
 
-static var strike_cost: int = 30
+static var strike_cost: int = 20
 static var strike_duration: float = 30.0 # s
 
 @export var recharge_amount: float = 30.0 # s

@@ -25,9 +25,9 @@
      inkscape:deskcolor="#d1d1d1"
      inkscape:document-units="mm"
      showgrid="false"
-     inkscape:zoom="0.91298828"
-     inkscape:cx="1028.4908"
-     inkscape:cy="493.98225"
+     inkscape:zoom="0.6455802"
+     inkscape:cx="824.83942"
+     inkscape:cy="636.63662"
      inkscape:window-width="2560"
      inkscape:window-height="1368"
      inkscape:window-x="0"
@@ -336,5 +336,12 @@
          x="242.44086"
          y="93.747215" />
     </g>
+    <path
+       id="rect409"
+       style="fill:#ffffff;fill-opacity:1;stroke:#000000;stroke-width:1.8;stroke-dasharray:none"
+       d="m 290.21118,202.82745 v 16.60357 h 16.60383 v -16.60357 z m 3.68007,3.67981 h 9.2437 v 9.24395 h -9.2437 z"
+       inkscape:export-filename="../../textures/radial-bar.png"
+       inkscape:export-xdpi="50"
+       inkscape:export-ydpi="50" />
   </g>
 </svg>

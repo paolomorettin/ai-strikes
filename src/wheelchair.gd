@@ -18,8 +18,8 @@ static var strike_duration: float = 4.0
 
 var strike_buffered: bool = false # needed for buffering a strike during an autonomous rotation
 
-@onready var halt_timer: Timer
-@onready var ttl_timer: Timer
+var halt_timer: Timer
+var ttl_timer: Timer
 @onready var sensing: Area3D = %Sensing
 
 ##### GRAPHICS
@@ -104,7 +104,7 @@ func strike() -> void:
 			
 		tween.tween_callback(func (): current_state = State.IDLE)
 
-func turn_around(who_did = null) -> void:
+func turn_around() -> void:
 	if current_state == State.STRIKE:
 		return
 

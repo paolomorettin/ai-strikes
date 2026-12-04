@@ -3,8 +3,8 @@ extends Node3D
 
 enum Direction {LEFT, RIGHT}
 
-static var strike_cost: int = 15
-static var strike_duration: float = 15.0 # s
+static var strike_cost: int = 10
+static var strike_duration: float = 20.0 # s
 
 @export var direction: Direction = Direction.RIGHT
 @export var spawn_time: float = 10.0 # s

@@ -7,7 +7,7 @@ const EPSILON = 0.01
 
 var next_camera_position: Vector3
 var planar_increment: float = 0.5
-var zoom_levels: Array[float] = [50, 25, 10, 5]
+var zoom_levels: Array[float] = [50, 40, 30, 25, 20, 15, 10, 5]
 var current_zoom: int = 1
 
 var selection_material: StandardMaterial3D = preload("res://materials/selection.tres")

@@ -19,19 +19,27 @@ var head_rotation_speed: float = 0.25 * TAU # rad / s
 	%Story7,
 ]
 
+@onready var hold_bar = %HoldBar
+
 var story_tween: Tween
 var title_tween: Tween
 
-func outro() -> void:
+func transition_title_outro() -> void:
 	var curtain_tween: Tween = get_tree().create_tween()
 	curtain_tween.tween_property(%BlackRect, "modulate:a", 1.0, 2.0)
 	curtain_tween.parallel()
 	curtain_tween.tween_property(intro_player, "volume_linear", 0.0, 2.0)
 	curtain_tween.tween_callback(queue_free)
-
-func story_time() -> void:
-	var curtain_tween: Tween = get_tree().create_tween()
 	
+func transition_story_title():
+	story_tween.pause()
+	phase_title()
+
+func phase_story() -> void:
+	hold_bar.trigger.connect(transition_story_title)
+
+	var curtain_tween: Tween = get_tree().create_tween()
+
 	curtain_tween.tween_interval(2.0)
 	curtain_tween.tween_callback(intro_player.play)
 	curtain_tween.tween_property(%BlackRect, "modulate:a", 0.0, 6.0)
@@ -50,21 +58,17 @@ func story_time() -> void:
 			strike_player.play()
 	)
 	story_tween.tween_property(self, "head_rotation_speed", head_rotation_speed * 10, 3.0)
-	story_tween.tween_callback(show_title)
+	story_tween.tween_callback(phase_title)
 	
-func show_title() -> void:
+func phase_title() -> void:
+
+	hold_bar.trigger.disconnect(transition_story_title)
+	hold_bar.trigger.connect(transition_title_outro)
+
 	title_tween = get_tree().create_tween()
 	title_tween.tween_property(%Story, "modulate:a", 0.0, 2.0)
 	title_tween.tween_property(%Title, "modulate:a", 1.0, 5.0)
 
-func _input(event: InputEvent) -> void:
-	if (event is InputEventMouseButton or event is InputEventKey) and event.is_pressed():
-		if story_tween.is_running():
-			story_tween.pause()
-			show_title()
-		else:
-			outro()
-			
 func _process(delta: float) -> void:
 	# move the head
 	var anglular_distance: float = %HeadMesh.quaternion.angle_to(target_head_quaternion)
@@ -73,7 +77,6 @@ func _process(delta: float) -> void:
 	else:
 		%HeadMesh.quaternion = %HeadMesh.quaternion.slerp(target_head_quaternion, min(1.0, head_rotation_speed * delta / anglular_distance))
 	
-
 func _ready() -> void:
 	
 	intro_player = AudioStreamPlayer.new()
@@ -89,6 +92,6 @@ func _ready() -> void:
 		line.self_modulate.a = 0.0
 		
 	%Title.modulate.a = 0.0
-	story_time()
+	phase_story()
 	
 	

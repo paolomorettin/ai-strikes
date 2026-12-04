@@ -12,7 +12,7 @@ func explode():
 
 
 func _ready() -> void:
-	body_entered.connect(func(b): explode())
+	body_entered.connect(func(_b): explode())
 	barrel_positions = [
 		%Barrel_001.global_position,
 		%Barrel_002.global_position,

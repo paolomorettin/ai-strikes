@@ -8,8 +8,8 @@ const PARKING_SPACE = 1.3
 enum Direction {LEFT, RIGHT}
 enum State {UNLOAD, LOAD, MOVE, STRIKE}
 
-static var strike_cost: int = 15
-static var strike_duration: float = 5.0 # s
+static var strike_cost: int = 5
+#static var strike_duration: float = 5.0 # s
 
 @export var stops: Array[MovingPlatformStop]
 @export var traffic_lights: Array[TrafficLight]
